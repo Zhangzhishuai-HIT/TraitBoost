@@ -1,4 +1,4 @@
-"""TraitBoost (model in src/soymultires/mtboost.py): tuning, per-trait choice,
+"""TraitBoost (model in src/traitboost/mtboost.py): tuning, per-trait choice,
 refits and split gains.
 
 usage:
@@ -47,12 +47,12 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from soymultires import data  # noqa: E402
-from soymultires import traits as T  # noqa: E402
-from soymultires.mtboost import BoostConfig, Engine, pearson_cols, replay, run_phase  # noqa: E402
-from soymultires.reml import SpectralREML  # noqa: E402
+from traitboost import data  # noqa: E402
+from traitboost import traits as T  # noqa: E402
+from traitboost.mtboost import BoostConfig, Engine, pearson_cols, replay, run_phase  # noqa: E402
+from traitboost.reml import SpectralREML  # noqa: E402
 
-CODE = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "src/soymultires/mtboost.py").read_bytes()).hexdigest()[:16]
+CODE = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "src/traitboost/mtboost.py").read_bytes()).hexdigest()[:16]
 TRAITS = list(T.TRAITS)
 CATEGORY = {row[0]: row[4] for row in T.STRESS}
 def units(groups):

@@ -32,9 +32,9 @@ learning rates.
 
 | Path | Content |
 |---|---|
-| `src/soymultires/mtboost.py` | TraitBoost: growth of shared and trait-specific trees |
-| `src/soymultires/reml.py` | GBLUP by restricted maximum likelihood (starting values) |
-| `src/soymultires/data.py`, `src/soymultires/traits.py` | input data, training and test sets, trait definitions |
+| `src/traitboost/mtboost.py` | TraitBoost: growth of shared and trait-specific trees |
+| `src/traitboost/reml.py` | GBLUP by restricted maximum likelihood (starting values) |
+| `src/traitboost/data.py`, `src/traitboost/traits.py` | input data, training and test sets, trait definitions |
 | `scripts/03_model/train_mtboost.py` | tuning, choice of the option for every trait, refits and predictions |
 | `envs/environment.yml` | conda environment |
 
