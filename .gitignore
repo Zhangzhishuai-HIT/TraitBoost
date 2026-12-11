@@ -1,0 +1,7 @@
+data/
+splits/
+runs/
+work/
+logs/
+__pycache__/
+*.pyc
