@@ -6,19 +6,23 @@ trait; trait-specific trees then fit every trait on its own records.
 
 ## Model
 
-TraitBoost predicts the standardized value of trait *t* for an accession with SNP genotypes **x** as
+TraitBoost predicts the standardized value of trait $`t`$ for an accession with SNP genotypes $`\mathbf{x}`$ as
 
-    F_t(x) = s_t(x) + η_s Σ_{m ≤ S_t} v_{m,t}(x) + η_p Σ_{m ≤ P_t} u_{m,t}(x)
+```math
+F_t(\mathbf{x}) = s_t(\mathbf{x}) + \eta_\mathrm{s} \sum_{m=1}^{S_t} v_{m,t}(\mathbf{x}) + \eta_\mathrm{p} \sum_{m=1}^{P_t} u_{m,t}(\mathbf{x})
+```
 
-where s_t is the starting value (zero or a GBLUP prediction), v_{m,t} are shared trees and u_{m,t} are trait-specific
-trees.
+where $`s_t`$ is the starting value (zero or a GBLUP prediction), $`v_{m,t}`$ is the value for trait $`t`$ of the
+$`m`$th shared tree, $`u_{m,t}`$ is the value of the $`m`$th trait-specific tree of trait $`t`$, $`S_t`$ and $`P_t`$ are
+the numbers of rounds of shared and of trait-specific trees, and $`\eta_\mathrm{s}`$ and $`\eta_\mathrm{p}`$ are their
+learning rates.
 - **Shared trees** are grown for a group of traits (all traits, or the traits of a stress category): a split is chosen
   once for all traits of the group, with the split gains of the traits summed after weighting every trait equally, and
   every trait has its own leaf values. Every trait uses only the accessions scored for it.
 - **Trait-specific trees** use the records of one trait.
 - **Splits** separate carriers and non-carriers of the alternative allele of one SNP; one tree level for all traits
   and SNPs is a single matrix product on the GPU.
-- **Options.** For every trait, three inner folds choose among trait-specific trees only, S_t rounds of shared trees
+- **Options.** For every trait, three inner folds choose among trait-specific trees only, $`S_t`$ rounds of shared trees
   followed by trait-specific trees, and trait-specific trees added to cross-validated GBLUP predictions; Optuna tunes
   the hyperparameters.
 - **Prediction** of a trait: the mean of four refits, two of the chosen option and two of the best option without
